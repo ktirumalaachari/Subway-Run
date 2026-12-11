@@ -1,112 +1,142 @@
-# Subway Run
+<div align="center">
 
-Subway Run is a browser-based, three-lane endless runner built with TypeScript, Three.js, and Vite. Switch between tracks, jump or roll to avoid obstacles, and collect coins and power-ups while the run gets faster. The game runs in a desktop or mobile browser; it is not a native desktop or mobile app.
+# 🚇 Subway Run
 
-## Features
+**A fast, browser-based 3D three-lane endless runner built with TypeScript, Three.js, and Vite.**
 
-- Endless, procedurally generated tracks with a route checked for a way through.
-- Three lanes, animated lane changes, jumping, rolling, ramps, train roofs, and moving trains.
-- Coins, score multipliers, and three temporary power-ups.
-- Keyboard controls and touch-screen swipe controls.
-- English, Simplified Chinese, and Traditional Chinese.
-- Locally saved best score, accumulated coins, language, sound preference, and tutorial progress.
-- 3D graphics and audio, with performance adjustments for smaller screens.
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.3-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Three.js](https://img.shields.io/badge/Three.js-0.155-000000?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
+[![Vite](https://img.shields.io/badge/Vite-5.0-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js-22.x-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![WebGL](https://img.shields.io/badge/WebGL-3D-990000?style=for-the-badge&logo=webgl&logoColor=white)](#)
 
-## Requirements
+[Features](#-features) • [Quick Start](#-quick-start) • [Controls](#-controls) • [Power-Ups](#-power-ups) • [Architecture](#-architecture) • [Checks & Tests](#-checks--tests)
 
-- Node.js 22.x (the version declared in `package.json`).
-- npm.
-- A modern browser with WebGL enabled.
+</div>
 
-## Run locally
+---
 
-From the project directory, install the dependencies and start Vite:
+## ✨ Features
+
+- 🛤️ **Guaranteed-Passable Procedural Tracks** — Endless ~100 m chunks verified at generation time by a grid path solver so every section has a playable route without power-ups.
+- 🚆 **Dynamic Obstacles & Rooftops** — Dodge barriers and hurdles, roll under overhead signs, climb ramps onto parked train roofs, and watch for oncoming moving trains with blinking headlights and horn cues.
+- 🪙 **Coins, Multipliers & Combos** — Base score multiplier scales every `800 m` up to `×6` (or `×12` with Double Score).
+- 🛡️ **Stumble Recovery Window** — Side-bumping an obstacle causes a stumble; avoiding a second hit within `4.5 s` lets you recover.
+- 🔊 **100% Synthesized Web Audio** — Zero audio downloads; dynamic tempo background beat and sound effects generated via the Web Audio API.
+- 🎨 **Lightweight 3D Pipeline** — Instanced mesh pooling, procedural canvas textures, progressive asset loading (`core.glb` first, `scenery.glb` in background), and adaptive pixel-ratio scaling.
+- 🌍 **Multilingual & Persistent** — Supports **English**, **Simplified Chinese (`简中`)**, and **Traditional Chinese (`繁中`)**, saving best score, coin bank, sound, and language in `localStorage`.
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- **Node.js** `22.x` (declared in [`package.json`](package.json)) & **npm**
+- A modern desktop or mobile browser with **WebGL** enabled
+
+### Run Locally
 
 ```sh
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite (usually `http://localhost:5173/`). Keep the development server running while playing. Do not open `index.html` directly from the file system: the game loads its 3D models and scripts over HTTP.
+Open the local URL printed by Vite (default: `http://localhost:5173/`).
 
-## Production build
+> [!NOTE]
+> Always run via the dev/preview server rather than opening `index.html` directly from the filesystem—the game loads its 3D `.glb` models and ES modules over HTTP.
 
-Create an optimized static build:
+### Production Build
 
 ```sh
 npm run build
-```
-
-The generated site is placed in `dist/`. To serve that build locally:
-
-```sh
 npm run preview
 ```
 
-Open `http://localhost:4173/`. For deployment, publish the contents of `dist/` to a static web host that serves the files over HTTP(S).
+Serves the optimized static bundle from `dist/` at `http://localhost:4173/`. Deploy `dist/` to any static host over HTTP(S).
 
-## How to play
+---
 
-Avoid obstacles for as long as possible. The runner moves forward automatically and gradually accelerates. Change lanes to dodge, jump over low obstacles, and roll under overhead obstacles. Ramps let you reach train roofs; move between connected train roofs or return to the ground to avoid trains and other hazards.
+## 🎮 How to Play
 
-Collect coins for the run and increase your score by travelling farther. The standard score multiplier rises by one every 800 metres, up to ×6. The Double Score power-up temporarily doubles the current multiplier. A collision can cause a stumble; stumbling again within a short recovery window ends the run.
+Your runner moves forward automatically and gradually accelerates. Switch lanes, jump over low barriers, roll beneath overhead beams, and take ramps onto train roofs to survive as long as possible.
 
-### Keyboard
+### 🕹️ Controls
 
-| Action | Keys |
-| --- | --- |
-| Change lane left/right | `←` / `→` or `A` / `D` |
-| Jump | `↑`, `W`, or `Space` |
-| Roll/slide | `↓` or `S` |
-| Pause/resume | `Esc` or `P` |
-| Start/confirm | `Enter` (or `↑` / `Space` on the title screen) |
-| Toggle sound | `M` |
+| Action | ⌨️ Keyboard | 📱 Touch Screen |
+| :--- | :--- | :--- |
+| **Change Lane** | `←` / `→` or `A` / `D` | Swipe Left / Right |
+| **Jump** | `↑`, `W`, or `Space` | Swipe Up |
+| **Roll / Fast-Fall** | `↓` or `S` | Swipe Down |
+| **Pause / Resume** | `Esc` or `P` | On-screen Pause button |
+| **Start / Confirm** | `Enter` *(or `↑` / `Space` on title)* | Tap screen or Play button |
+| **Toggle Sound** | `M` | On-screen Sound button |
 
-### Touch screens
+---
 
-Swipe left or right to change lanes, swipe up to jump, and swipe down to roll. Use the on-screen buttons to play, pause, resume, restart, return home, or toggle sound.
+## ⚡ Power-Ups
 
-### Pickups
+| Icon | Power-Up | Duration | Effect |
+| :---: | :--- | :---: | :--- |
+| 🧲 | **Magnet** | `10 s` | Automatically pulls nearby coins toward the runner. |
+| 👟 | **Spring Shoes** | `10 s` | Boosts jump height (`3.9 m`) enough to leap onto train roofs. |
+| ✨ | **Double Score** | `12 s` | Temporarily doubles your active score multiplier (`×2`). |
 
-| Pickup | Effect |
-| --- | --- |
-| Magnet | Pulls nearby coins toward the runner. |
-| Spring shoes | Enables a higher jump. |
-| Double Score | Doubles the score multiplier temporarily. |
+---
 
-Each power-up lasts for a limited time; its remaining duration is shown in the HUD.
+## 🗂️ Architecture
 
-## Project layout
-
-- `src/main.ts` — game startup, screen state, frame loop, and event handling.
-- `src/sim/` — runner physics, collisions, pickups, and track generation.
-- `src/view/` — Three.js world, player, effects, and asset loading.
-- `src/ui.ts`, `src/input.ts`, `src/i18n.ts` — interface, input, and translations.
-- `public/assets/` — ready-to-use game models required at runtime.
-- `art/source-glb/`, `art/source-png/` — source art files.
-- `tools/` — asset-building utilities.
-- `tests/` — browser-based gameplay and input tests.
-
-The compiled models in `public/assets/` are included, so the usual install, development, and build steps do not require Blender. The optional `npm run assets` command is configured with a macOS Blender path and is not a cross-platform asset-build command.
-
-## Checks and tests
-
-Type-check the project:
-
-```sh
-npm run type-check
+```text
+├── index.html              # Bootloader with byte-level progress bar & UI styles
+├── src/
+│   ├── main.ts             # Game state machine, frame loop & adaptive DPR scaling
+│   ├── config.ts           # Physics, obstacle dimensions, speed curve & constants
+│   ├── ui.ts               # HUD, title/pause/game-over screens & notifications
+│   ├── input.ts            # Keyboard & pointer swipe input handler
+│   ├── audio.ts            # Procedural Web Audio synthesizer & beat scheduler
+│   ├── i18n.ts             # EN / zh-CN / zh-TW localization
+│   ├── storage.ts          # Safe localStorage wrapper
+│   ├── sim/                # Pure Three.js-free deterministic simulation
+│   │   ├── sim.ts          # Runner physics, collisions, pickups & object pools
+│   │   ├── track.ts        # Chunk generator & path solver
+│   │   ├── rng.ts          # Seeded Mulberry32 PRNG
+│   │   └── types.ts        # Shared simulation interfaces & events
+│   └── view/               # Three.js rendering layer
+│       ├── world.ts        # Scene, lighting, scrolling track & instanced pools
+│       ├── player.ts       # Skinned character animation mixer & spring lean/yaw
+│       ├── pools.ts        # InstancedMesh batch renderer
+│       ├── fx.ts           # Pooled particle bursts & speed lines
+│       ├── assets.ts       # GLB parser & Lambert material converter
+│       └── textures.ts     # Procedural canvas textures (track, sky, UI cards)
+├── public/assets/          # Runtime-ready compressed core.glb & scenery.glb
+├── art/                    # Source Blender GLB models & PNG textures
+├── tools/                  # Blender export & GLB optimization utilities
+└── tests/                  # Chrome DevTools Protocol (CDP) E2E & input suites
 ```
 
-Run the production build and type-check together:
+> [!TIP]
+> Pre-built runtime models in `public/assets/` are already included, so **Blender is not required** to install, develop, or build the game. (`npm run assets` targets a macOS Blender installation.)
+
+---
+
+## 🧪 Checks & Tests
 
 ```sh
+# Type-check with TypeScript
+npm run type-check
+
+# Type-check and create production build
 npm run build
 ```
 
-The browser tests use the Chrome DevTools Protocol and Node 22's built-in WebSocket support. They expect a browser started with remote debugging enabled on port `9222` and the game served at `http://127.0.0.1:4173/`. With the preview server and that browser running, execute:
+### Browser E2E & Input Tests
+
+The automated browser suite uses the **Chrome DevTools Protocol** (via Node's built-in `WebSocket`). Start Chrome with `--remote-debugging-port=9222` and run `npm run preview`, then execute:
 
 ```sh
 node tests/e2e.mjs
+node tests/input.mjs
 ```
 
-The test defaults can be changed with `CDP_PORT` and `GAME_URL` environment variables. `tests/input.mjs` provides additional input checks with the same browser setup.
+Optional environment overrides: `CDP_PORT` (default `9222`) and `GAME_URL` (default `http://127.0.0.1:4173/`).
